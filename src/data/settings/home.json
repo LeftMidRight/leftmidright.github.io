@@ -1,0 +1,13 @@
+{
+  "introLead": "dpeng 的个人博客，记录技术与生活。",
+  "introMore": "更多文章请访问",
+  "introMoreLinks": [
+    "archive",
+    "tag"
+  ],
+  "showIntroLead": true,
+  "showIntroMore": true,
+  "heroPresetId": "none",
+  "heroImageSrc": null,
+  "heroImageAlt": "Whono theme preview"
+}

@@ -1,0 +1,30 @@
+{
+  "title": "dpeng's Blog",
+  "description": "dpeng 的个人博客，记录技术与生活。",
+  "defaultLocale": "zh-CN",
+  "footer": {
+    "startYear": 2025,
+    "showCurrentYear": true,
+    "copyright": "dpeng"
+  },
+  "adminOverview": {
+    "publicVisible": false,
+    "hiddenMessage": "作者暂未公开此页面。"
+  },
+  "favicon": {
+    "svg": null,
+    "png": null,
+    "appleTouchIcon": null
+  },
+  "socialLinks": {
+    "github": "https://github.com/LeftMidRight",
+    "x": null,
+    "email": null,
+    "presetOrder": {
+      "github": 1,
+      "x": 2,
+      "email": 3
+    },
+    "custom": []
+  }
+}
