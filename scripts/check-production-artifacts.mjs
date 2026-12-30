@@ -153,6 +153,15 @@ export const runProductionArtifactCheck = async (options = {}) => {
     'robots.txt is missing the expected Sitemap line'
   );
 
+  // The public Bits feed and every pagination page are read-only.
+  expect(!existsSync('dist/bits/draft-dialog'), 'Bits editor must not be published');
+  for (const file of readdirSync('dist/bits', { recursive: true })) {
+    if (!file.endsWith('index.html')) continue;
+    const page = readText(path.join('dist/bits', file));
+    expect(!/data-new-bit|bits-draft-|bits-new-btn|<textarea\b|\scontenteditable[= >]/i.test(page),
+      'Unexpected editor on Bits page ' + file);
+  }
+
   const sitemapXml = readText('dist/sitemap-0.xml');
   expect(
     sitemapXml.includes(`<loc>${siteUrl}${basePrefix}/about/</loc>`),
