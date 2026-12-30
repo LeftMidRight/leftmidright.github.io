@@ -1,0 +1,151 @@
+/* Public site only. Loaded after Whono's critical home styles as well as the
+   shared stylesheet so the first paint and the rest of the site agree. */
+body {
+  --max: 760px;
+  --article-readable-inline-size: var(--max);
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: calc(var(--max) + 2 * var(--pad-x));
+}
+
+.content {
+  flex: 1 0 auto;
+  min-height: 0;
+  justify-content: center;
+}
+
+.content__inner {
+  margin-inline: auto;
+}
+
+/* Keep Whono's existing two-row mobile header when the viewport widens. */
+@media (width > 900px) {
+  .divider,
+  .sidebar__quote,
+  .nav .dot,
+  .nav .nav-ornament {
+    display: none;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 40px var(--pad-x) 20px;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .sidebar__title {
+    order: 1;
+    flex: 1 1 auto;
+    transform-origin: left center;
+  }
+
+  .sidebar-actions {
+    order: 2;
+    margin: 0 0 0 auto;
+    align-self: center;
+  }
+
+  /* Don't let tooltips extend past the right edge when resizing. */
+  .sidebar-actions .icon-button[data-tooltip]::after {
+    left: auto;
+    right: 0;
+    transform: translateY(4px);
+  }
+
+  .sidebar-actions .icon-button[data-tooltip]:is(:hover, :focus-visible)::after {
+    transform: none;
+  }
+
+  .nav {
+    order: 4;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    margin-top: 2px;
+  }
+
+  .nav a {
+    padding: 8px 12px;
+    min-height: var(--tap-min-h);
+    justify-content: center;
+    transform-origin: center;
+  }
+
+  .nav a[aria-current="page"] {
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+
+  .content {
+    padding-top: 18px;
+  }
+}
+
+.sidebar__title {
+  font-size: 28px;
+}
+
+.nav a,
+.intro,
+.intro .intro__lead,
+.list-item__excerpt,
+.archive-title {
+  font-size: 17px;
+}
+
+:root[data-theme="dark"] .list-item__excerpt {
+  color: var(--muted);
+}
+
+.list-item__title {
+  font-size: 21px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.meta-line,
+.archive-date,
+.archive-tag,
+.page-subtitle,
+.site-footer {
+  font-size: 14px;
+}
+
+.article-header .page-title,
+.article-toc__title {
+  font-size: 30px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.content .prose,
+body.immersive-page[data-reading="immersive"] .prose {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.content .prose h1 { font-size: 28px; }
+.content .prose h2 { font-size: 24px; }
+.content .prose h3 { font-size: 21px; }
+.content .prose pre code { font-size: 16px; }
+
+body.immersive-page[data-reading="immersive"] .content__inner {
+  max-width: var(--max);
+}
+
+@media (max-width: 640px) {
+  .article-header .page-title {
+    line-height: 1.45;
+  }
+
+  body.immersive-page[data-reading="immersive"] .content {
+    padding: 32px var(--pad-x);
+  }
+}
