@@ -185,11 +185,14 @@ const loadSortedEssays = async ({ includeDraft }: EssayQueryOptions = {}) => {
 
 const buildEssayDerivedText = (entry: EssayEntry): EssayDerivedText => {
   const { plainText, excerptText } = deriveMarkdownText(entry.body ?? '');
+  const excerpt = truncateText(excerptText, 120);
+  const description = entry.data.description?.trim();
 
   return {
     plainText,
     text: plainText.length > MAX_ESSAY_INDEX_TEXT ? plainText.slice(0, MAX_ESSAY_INDEX_TEXT) : plainText,
-    excerpt: truncateText(excerptText, 120)
+    // Cards render plain text, so avoid exposing raw TeX in a math-heavy excerpt.
+    excerpt: description && excerpt.includes('$$') ? truncateText(description, 120) : excerpt
   };
 };
 
